@@ -35,7 +35,7 @@ app.engine("ejs",ejsMate);
 app.use(express.static(path.join(__dirname, "public")));
 
 app.get("/", (req, res) => {
-    res.render("home");
+    res.redirect("/listings");
 });
 
 //index route
