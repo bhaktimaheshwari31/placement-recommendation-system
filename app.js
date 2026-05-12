@@ -14,7 +14,7 @@ app.use(methodOverride("_method"));
 // getting-started.js
 
 
-const MONGO_URL="mongodb://127.0.0.1:27017/wanderlus";
+const MONGO_URL = process.env.MONGO_URL || "mongodb://127.0.0.1:27017/wanderlust";
 
 main()
 .then(() => {
@@ -103,6 +103,7 @@ app.get("/listings", wrapAsync(async (req, res) => {
 
 
     
-app.listen(8080, ()=>{
-    console.log("Server is listening to port 8080");
+const PORT = process.env.PORT || 8080;
+app.listen(PORT, () => {
+    console.log(`Server is listening to port ${PORT}`);
 });
